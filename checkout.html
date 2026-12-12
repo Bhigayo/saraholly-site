@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your bag | Saraholly Bridal &amp; Textiles</title>
+<link rel="icon" href="images/sh-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+.page{padding:32px 20px 64px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.col-main{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.col-side{flex:1 1 300px;min-width:0;position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+.line{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:none}
+.line img,.line .ph{width:72px;height:72px;object-fit:cover;background:#F3F3F3}
+.line .ph{display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--soft);text-align:center}
+.line h3{font-size:16px;font-weight:500}
+.line .meta{font-size:13px;color:var(--soft);margin-top:2px}
+.qty{display:flex;align-items:center;gap:6px;margin-top:8px}
+.qty button{width:36px;height:36px;border:1px solid #C9C9C9;background:#fff;cursor:pointer;font-size:18px;line-height:1}
+.qty span{min-width:64px;text-align:center;font-size:14px}
+.remove{border:none;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:13px;padding:8px}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice label{flex-direction:row;align-items:flex-start;gap:10px;border:1px solid #C9C9C9;padding:14px;cursor:pointer;background:#fff}
+.choice input{width:auto;min-height:auto;margin-top:3px}
+.choice label:has(input:checked){border-color:var(--ink);outline:1px solid var(--ink)}
+.choice small{display:block;font-weight:400;color:var(--soft);font-size:13px;margin-top:2px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields .full{grid-column:1/-1}
+@media (max-width:560px){.fields,.choice{grid-template-columns:1fr}}
+.sum-row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0}
+.empty{text-align:center;padding:48px 20px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.done{max-width:620px;margin:40px auto;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+.ref{font-family:var(--serif);font-size:30px;letter-spacing:.08em;border:2px dashed var(--red);padding:10px 22px;color:var(--red)}
+.steps{list-style:none;margin:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5}
+.steps b{min-width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/data.js"></script>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="bar"><div class="wrap">
+  <a class="brand" href="index.html"><img src="images/sh-logo.png" alt=""><span><b>SARAHOLLY</b><small>BRIDAL &amp; TEXTILES</small></span></a>
+  <a href="index.html#shop" style="font-size:14px">← Continue shopping</a>
+</div></div>
+<div class="demo" id="demoNote" hidden>Demo mode · orders are saved in this browser only</div>
+
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const app = document.getElementById('app');
+if (SHData.DEMO) document.getElementById('demoNote').hidden = false;
+let fulfilment = 'collect';
+
+function toast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function lineHTML(l, i) {
+  const p = SH.product(l.id);
+  const pic = p.img ? `<img src="images/${p.img}" alt="">` : `<div class="ph">No photo</div>`;
+  return `<div class="line">
+    ${pic}
+    <div>
+      <h3>${SH.esc(p.name)}</h3>
+      <div class="meta">${SH.esc(p.cat)} · ${SH.priceLabel(p)}</div>
+      <div class="qty" aria-label="Quantity for ${SH.esc(p.name)}">
+        <button type="button" data-dec="${i}" aria-label="Less">−</button>
+        <span>${SH.qtyLabel(p, l.qty)}</span>
+        <button type="button" data-inc="${i}" aria-label="More">+</button>
+      </div>
+    </div>
+    <button type="button" class="remove" data-rm="${i}">Remove</button>
+  </div>`;
+}
+
+function totals(bag) {
+  let known = 0, unknown = 0;
+  bag.forEach((l) => { const p = SH.product(l.id); if (p.price == null) unknown++; else known += p.price * l.qty; });
+  return { known, unknown };
+}
+
+function render() {
+  const bag = SH.getBag();
+  if (!bag.length) {
+    app.innerHTML = `<div class="empty"><h1 class="serif" style="font-size:30px">Your bag is empty</h1>
+      <p class="hint" style="font-size:16px">Browse lace, jewellery and bridal pieces, then come back here to order.</p>
+      <a class="btn btn-dark" href="index.html#shop">SHOP NOW</a></div>`;
+    return;
+  }
+  const t = totals(bag);
+  const totalText = t.unknown ? (t.known ? `${SH.money(t.known)} + items to confirm` : 'We\'ll confirm your total') : SH.money(t.known);
+  app.innerHTML = `<div class="page">
+    <div class="col-main">
+      <h1 class="serif" style="font-size:32px">Your bag</h1>
+      <section class="panel" aria-label="Items">${bag.map(lineHTML).join('')}</section>
+
+      <form class="panel" id="orderForm" novalidate style="display:flex;flex-direction:column;gap:18px">
+        <h2 class="serif" style="font-size:22px">How would you like to get it?</h2>
+        <div class="choice" role="radiogroup">
+          <label><input type="radio" name="fulfilment" value="collect" ${fulfilment === 'collect' ? 'checked' : ''}><span>Collect from the shop<small>198 Rye Lane, Peckham · Mon–Sat 11am–7pm</small></span></label>
+          <label><input type="radio" name="fulfilment" value="delivery" ${fulfilment === 'delivery' ? 'checked' : ''}><span>UK delivery<small>We'll confirm the delivery cost with you</small></span></label>
+        </div>
+
+        <h2 class="serif" style="font-size:22px">Your details</h2>
+        <div class="fields">
+          <label>Full name<input name="customer_name" autocomplete="name" required></label>
+          <label>Mobile number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07…" required><span class="hint">We'll WhatsApp you to confirm</span></label>
+          <label class="full">Email (optional)<input name="email" type="email" autocomplete="email"></label>
+          <label class="full" id="addrWrap" ${fulfilment === 'delivery' ? '' : 'hidden'}>Delivery address<textarea name="address" autocomplete="street-address" rows="3" placeholder="House number, street, town, postcode"></textarea></label>
+          <label class="full">Anything we should know? (optional)<textarea name="notes" rows="3" placeholder="Colours, aso-ebi numbers, the date of your event…"></textarea></label>
+        </div>
+        <p class="err" id="formErr" role="alert" hidden></p>
+      </form>
+    </div>
+
+    <aside class="col-side">
+      <div class="panel" style="display:flex;flex-direction:column;gap:6px">
+        <h2 class="serif" style="font-size:20px;margin-bottom:6px">Order summary</h2>
+        <div class="sum-row"><span>Items</span><span>${bag.length}</span></div>
+        <div class="sum-row"><span>${fulfilment === 'delivery' ? 'Delivery' : 'Collection'}</span><span>${fulfilment === 'delivery' ? 'To confirm' : 'Free'}</span></div>
+        <div class="sum-row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-weight:600"><span>Total</span><span>${totalText}</span></div>
+        <button class="btn btn-dark" id="placeBtn" type="submit" form="orderForm" style="margin-top:12px">PLACE ORDER</button>
+        <p class="hint" style="margin:6px 0 0;line-height:1.5">No payment is taken now. We'll check stock and WhatsApp you to confirm your order and how to pay.</p>
+      </div>
+    </aside>
+  </div>`;
+}
+
+function showDone(ref, name) {
+  const wa = `https://wa.me/${SH_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi Saraholly, I just placed order ' + ref + '.')}`;
+  app.innerHTML = `<div class="done">
+    <h1 class="serif" style="font-size:32px">Thank you, ${SH.esc(name.split(' ')[0])}</h1>
+    <p style="margin:0;font-size:17px;color:var(--muted)">Your order has been sent to the boutique. Your order reference is</p>
+    <div class="ref">${ref}</div>
+    <div class="panel" style="width:100%"><ol class="steps">
+      <li><b>1</b><span>We check your items are in stock.</span></li>
+      <li><b>2</b><span>We WhatsApp you to confirm the total and how to pay.</span></li>
+      <li><b>3</b><span>Collect from 198 Rye Lane, or we send it to you.</span></li>
+    </ol></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">MESSAGE US ABOUT ${ref}</a>
+      <a class="btn" href="index.html">BACK TO THE SHOP</a>
+    </div></div>`;
+  window.scrollTo(0, 0);
+}
+
+app.addEventListener('click', (e) => {
+  const bag = SH.getBag();
+  const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]'), rm = e.target.closest('[data-rm]');
+  if (inc) { bag[+inc.dataset.inc].qty++; }
+  else if (dec) { const l = bag[+dec.dataset.dec]; if (l.qty > 1) l.qty--; }
+  else if (rm) { bag.splice(+rm.dataset.rm, 1); }
+  else return;
+  keepForm(() => { SH.setBag(bag); render(); });
+});
+
+// Keep what the customer typed when the page re-renders
+function keepForm(fn) {
+  const f = document.getElementById('orderForm');
+  const saved = f ? Object.fromEntries(new FormData(f)) : null;
+  fn();
+  const nf = document.getElementById('orderForm');
+  if (saved && nf) Object.entries(saved).forEach(([k, v]) => { if (k !== 'fulfilment' && nf.elements[k]) nf.elements[k].value = v; });
+}
+
+app.addEventListener('change', (e) => {
+  if (e.target.name === 'fulfilment') { fulfilment = e.target.value; keepForm(render); }
+});
+
+app.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, err = document.getElementById('formErr'), btn = document.getElementById('placeBtn');
+  const d = Object.fromEntries(new FormData(f));
+  const problems = [];
+  if (!d.customer_name || d.customer_name.trim().length < 2) problems.push('your name');
+  if (!SH.validPhone(d.phone)) problems.push('a valid mobile number');
+  if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) problems.push('a valid email (or leave it blank)');
+  if (fulfilment === 'delivery' && (!d.address || d.address.trim().length < 8)) problems.push('your delivery address');
+  if (problems.length) { err.textContent = 'Please add ' + problems.join(', ') + '.'; err.hidden = false; err.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  err.hidden = true;
+
+  const items = SH.getBag().map((l) => {
+    const p = SH.product(l.id);
+    return { id: p.id, name: p.name, cat: p.cat, qty: l.qty, unit: p.unit || 'item', price: p.price };
+  });
+  btn.disabled = true; btn.textContent = 'SENDING…';
+  try {
+    const ref = await SHData.createOrder({ ...d, fulfilment, items });
+    SH.setBag([]);
+    showDone(ref, d.customer_name.trim());
+  } catch (ex) {
+    console.error(ex);
+    btn.disabled = false; btn.textContent = 'PLACE ORDER';
+    err.textContent = 'Sorry, your order didn\'t go through. Please try again, or WhatsApp us on ' + SH_CONFIG.SHOP_PHONE + '.';
+    err.hidden = false;
+  }
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141414">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Saraholly Orders">
+<title>Orders | Saraholly</title>
+<link rel="icon" href="images/sh-logo.png">
+<link rel="apple-touch-icon" href="images/sh-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+body{background:#F2F0EC}
+.bar .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ok);font-weight:500}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#2DB463}
+.login{max-width:400px;margin:64px auto;display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.tab{flex:0 0 auto;min-height:42px;padding:0 14px;border:1px solid #C9C9C9;background:#fff;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab .n{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#EDEDED;color:var(--ink);font-size:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+.tab .n.hot{background:var(--red);color:#fff}
+.list{display:flex;flex-direction:column;gap:12px;padding:12px 0 48px}
+.order{background:#fff;border:1px solid var(--line);border-left:4px solid #C9C9C9}
+.order.s-new{border-left-color:var(--red)}
+.order.s-confirmed{border-left-color:#C8A15A}
+.order.s-paid{border-left-color:#2F6FB3}
+.order.s-ready{border-left-color:#7A4FB3}
+.order.s-completed{border-left-color:#2DB463}
+.order.s-cancelled{opacity:.6}
+.order.fresh{animation:flash 1.6s ease 2}
+@keyframes flash{50%{background:#FFF1EE}}
+.ohead{width:100%;display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:16px;border:none;background:none;text-align:left;cursor:pointer}
+.ohead .ref{font-family:var(--serif);font-size:17px;letter-spacing:.06em}
+.ohead .who{font-size:15px;font-weight:500}
+.ohead .sub{grid-column:1/-1;font-size:13px;color:var(--soft)}
+.badge{justify-self:end;font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;background:#EDEDED}
+.b-new{background:#FCE4E1;color:var(--red-dark)}
+.b-confirmed{background:#F6EEDB;color:#6B5420}
+.b-paid{background:#E1ECF8;color:#1F4F85}
+.b-ready{background:#EDE4F8;color:#55348A}
+.b-completed{background:#E0F4E7;color:var(--ok)}
+.obody{padding:0 16px 16px;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line)}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.kv{display:grid;grid-template-columns:90px 1fr;gap:6px 12px;font-size:15px}
+.kv dt{color:var(--soft)}.kv dd{margin:0;white-space:pre-line}
+.status-row{display:flex;flex-wrap:wrap;gap:8px}
+.status-row button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.contact{display:flex;flex-wrap:wrap;gap:8px}
+.empty{text-align:center;color:var(--soft);padding:48px 16px}
+.search{margin-top:14px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/data.js"></script>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="bar"><div class="wrap">
+  <span class="brand"><img src="images/sh-logo.png" alt=""><span><b>SARAHOLLY</b><small>ORDERS</small></span></span>
+  <div class="actions" id="barActions" hidden>
+    <span class="live" id="live">Live</span>
+    <button class="btn btn-sm" id="alertsBtn" type="button">Turn on alerts</button>
+    <button class="btn btn-sm" id="signOutBtn" type="button">Sign out</button>
+  </div>
+</div></div>
+<div class="demo" id="demoNote" hidden>Demo mode · shows orders placed in this browser. Open the shop in another tab to test.</div>
+
+<main class="wrap">
+  <form class="login panel" id="login" hidden>
+    <h1 class="serif" style="font-size:26px">Sign in</h1>
+    <p class="hint" style="margin:0">Saraholly staff only.</p>
+    <label>Email<input name="email" type="email" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="loginErr" role="alert" hidden></p>
+    <button class="btn btn-dark" type="submit">SIGN IN</button>
+  </form>
+
+  <section id="dash" hidden>
+    <input class="search" id="search" type="search" placeholder="Search name, phone or order ref" aria-label="Search orders">
+    <div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+let orders = [];
+let filter = 'active';
+let open = new Set();
+let fresh = new Set();
+let unseen = 0;
+const baseTitle = document.title;
+
+const $ = (id) => document.getElementById(id);
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2500); }
+
+function ago(iso) {
+  const s = (Date.now() - new Date(iso)) / 1000;
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.floor(s / 60) + ' min ago';
+  if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+  return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ' + new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+}
+
+// ---------- alerts ----------
+let audioCtx = null;
+function chime() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    [660, 880, 1320].forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = f; o.type = 'sine';
+      g.gain.setValueAtTime(0.0001, audioCtx.currentTime + i * 0.16);
+      g.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + i * 0.16 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + i * 0.16 + 0.35);
+      o.connect(g).connect(audioCtx.destination); o.start(audioCtx.currentTime + i * 0.16); o.stop(audioCtx.currentTime + i * 0.16 + 0.4);
+    });
+  } catch (e) {}
+}
+$('alertsBtn').addEventListener('click', async () => {
+  chime(); // unlocks sound on phones
+  if ('Notification' in window && Notification.permission !== 'granted') { try { await Notification.requestPermission(); } catch (e) {} }
+  $('alertsBtn').textContent = 'Alerts on'; $('alertsBtn').disabled = true;
+  toast('You\'ll hear a chime when a new order arrives (keep this page open)');
+});
+function notifyNew(o) {
+  chime();
+  unseen++; document.title = `(${unseen}) New order · ${baseTitle}`;
+  if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {
+    try { new Notification('New order ' + o.ref, { body: `${o.customer_name} · ${o.item_count} item${o.item_count === 1 ? '' : 's'}`, icon: 'images/sh-logo.png' }); } catch (e) {}
+  }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { unseen = 0; document.title = baseTitle; } });
+
+// ---------- rendering ----------
+const statusLabel = (id) => (SHData.STATUSES.find((s) => s.id === id) || { label: id }).label;
+const ACTIVE = ['new', 'confirmed', 'paid', 'ready'];
+
+function visible() {
+  const q = $('search').value.trim().toLowerCase();
+  return orders.filter((o) => {
+    if (filter === 'active' && !ACTIVE.includes(o.status)) return false;
+    if (filter !== 'active' && filter !== 'all' && o.status !== filter) return false;
+    if (!q) return true;
+    return [o.ref, o.customer_name, o.phone, o.email].some((v) => v && String(v).toLowerCase().includes(q));
+  });
+}
+
+function renderTabs() {
+  const count = (f) => f === 'active' ? orders.filter((o) => ACTIVE.includes(o.status)).length : f === 'all' ? orders.length : orders.filter((o) => o.status === f).length;
+  const tabs = [{ id: 'active', label: 'To do' }, ...SHData.STATUSES, { id: 'all', label: 'All' }];
+  $('tabs').innerHTML = tabs.map((t) => {
+    const n = count(t.id);
+    return `<button class="tab" type="button" data-filter="${t.id}" aria-pressed="${filter === t.id}">${t.label}<span class="n ${t.id === 'new' && n ? 'hot' : ''}">${n}</span></button>`;
+  }).join('');
+}
+
+function itemsHTML(items) {
+  return `<ul class="items">${items.map((it) => {
+    const qty = SH.qtyLabel(it, it.qty);
+    const price = it.price != null ? ` · ${SH.money(it.price * it.qty)}` : '';
+    return `<li><span>${SH.esc(it.name)}</span><span style="white-space:nowrap">${qty}${price}</span></li>`;
+  }).join('')}</ul>`;
+}
+
+function orderHTML(o) {
+  const isOpen = open.has(o.id);
+  const wa = SH.waNumber(o.phone);
+  const first = (o.customer_name || '').split(' ')[0];
+  const msg = encodeURIComponent(`Hi ${first}, this is Saraholly Bridal & Textiles about your order ${o.ref}. `);
+  const summary = o.items.slice(0, 2).map((i) => i.name).join(', ') + (o.items.length > 2 ? ` +${o.items.length - 2} more` : '');
+  return `<article class="order s-${o.status} ${fresh.has(o.id) ? 'fresh' : ''}">
+    <button class="ohead" type="button" data-open="${o.id}" aria-expanded="${isOpen}">
+      <span><span class="ref">${o.ref}</span> · <span class="who">${SH.esc(o.customer_name)}</span></span>
+      <span class="badge b-${o.status}">${statusLabel(o.status)}</span>
+      <span class="sub">${ago(o.created_at)} · ${o.fulfilment === 'delivery' ? 'Delivery' : 'Collection'} · ${SH.esc(summary)}</span>
+    </button>
+    ${isOpen ? `<div class="obody">
+      ${itemsHTML(o.items)}
+      <dl class="kv">
+        <dt>Phone</dt><dd>${SH.esc(o.phone)}</dd>
+        ${o.email ? `<dt>Email</dt><dd>${SH.esc(o.email)}</dd>` : ''}
+        <dt>${o.fulfilment === 'delivery' ? 'Deliver to' : 'Getting it'}</dt><dd>${o.fulfilment === 'delivery' ? SH.esc(o.address) : 'Collecting from the shop'}</dd>
+        ${o.notes ? `<dt>Notes</dt><dd>${SH.esc(o.notes)}</dd>` : ''}
+        <dt>Placed</dt><dd>${new Date(o.created_at).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</dd>
+      </dl>
+      <div class="contact">
+        <a class="btn btn-wa btn-sm" href="https://wa.me/${wa}?text=${msg}" target="_blank" rel="noopener">WhatsApp ${SH.esc(first)}</a>
+        <a class="btn btn-sm" href="tel:${SH.esc(o.phone.replace(/\s/g, ''))}">Call</a>
+        ${o.email ? `<a class="btn btn-sm" href="mailto:${SH.esc(o.email)}?subject=${encodeURIComponent('Your Saraholly order ' + o.ref)}">Email</a>` : ''}
+      </div>
+      <div>
+        <p class="hint" style="margin:0 0 8px">Move this order to:</p>
+        <div class="status-row">${SHData.STATUSES.map((s) => `<button class="btn btn-sm" type="button" data-status="${s.id}" data-id="${o.id}" aria-pressed="${o.status === s.id}">${s.label}</button>`).join('')}</div>
+      </div>
+    </div>` : ''}
+  </article>`;
+}
+
+function render() {
+  renderTabs();
+  const list = visible();
+  $('list').innerHTML = list.length ? list.map(orderHTML).join('') :
+    `<p class="empty">${orders.length ? 'No orders here.' : 'No orders yet. New orders will appear here automatically.'}</p>`;
+}
+
+// ---------- events ----------
+$('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-filter]'); if (b) { filter = b.dataset.filter; render(); } });
+$('search').addEventListener('input', render);
+$('list').addEventListener('click', async (e) => {
+  const h = e.target.closest('[data-open]');
+  if (h) { const id = h.dataset.open; open.has(id) ? open.delete(id) : open.add(id); fresh.delete(id); render(); return; }
+  const s = e.target.closest('[data-status]');
+  if (s) {
+    const o = orders.find((x) => String(x.id) === s.dataset.id); if (!o || o.status === s.dataset.status) return;
+    const prev = o.status; o.status = s.dataset.status; render();
+    try { await SHData.updateStatus(o.id, o.status); toast(`${o.ref} moved to ${statusLabel(o.status)}`); }
+    catch (ex) { o.status = prev; render(); toast('Couldn\'t update. Check your connection.'); }
+  }
+});
+setInterval(() => { if (!document.hidden) render(); }, 60000); // refresh "x min ago"
+
+// ---------- start ----------
+async function load() {
+  try { orders = await SHData.listOrders(); render(); }
+  catch (ex) { console.error(ex); $('list').innerHTML = '<p class="empty">Couldn\'t load orders. Refresh the page.</p>'; }
+}
+
+async function startDashboard() {
+  $('login').hidden = true; $('dash').hidden = false; $('barActions').hidden = false;
+  if (SHData.DEMO) { $('demoNote').hidden = false; $('signOutBtn').hidden = true; }
+  await load();
+  SHData.subscribe((kind, row) => {
+    const i = orders.findIndex((o) => o.id === row.id);
+    if (i === -1) { orders.unshift(row); if (kind === 'insert') { fresh.add(row.id); notifyNew(row); toast('New order ' + row.ref); } }
+    else orders[i] = { ...orders[i], ...row };
+    render();
+  });
+}
+
+$('login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  try { await SHData.signIn(d.email, d.password); startDashboard(); }
+  catch (ex) { $('loginErr').textContent = 'Wrong email or password.'; $('loginErr').hidden = false; }
+});
+$('signOutBtn').addEventListener('click', async () => { await SHData.signOut(); location.reload(); });
+
+(async () => {
+  const session = await SHData.getSession();
+  if (session) startDashboard(); else $('login').hidden = false;
+})();
+</script>
+</body>
+</html>

@@ -114,13 +114,13 @@ footer .brand b{color:#fff;font-size:22px}footer .brand small{color:#C8A15A}
 footer .legal{font-size:13px;color:#9A9A9A}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--black);color:#fff;border:1px solid #C8A15A;padding:14px 22px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 </style>
 </head>
 <body>
 
 <div class="topbar">PECKHAM, SOUTH LONDON · OPEN MON–SAT 11AM–7PM · UK DELIVERY</div>
-<div class="draft">Preview site · prices to be confirmed · online checkout coming soon</div>
+<div class="draft">Preview site · prices to be confirmed</div>
 
 <header>
   <div class="head wrap">
@@ -129,7 +129,8 @@ footer .legal{font-size:13px;color:#9A9A9A}
       <span><b>SARAHOLLY</b><small>BRIDAL &amp; TEXTILES</small></span>
     </a>
     <nav aria-label="Main">
-      <a href="#shop" data-cat="Fabrics">Fabrics</a>
+      <a href="#shop" data-cat="Lace">Lace</a>
+      <a href="#shop" data-cat="Aso oke">Aso oke</a>
       <a href="#shop" data-cat="Bridal">Bridal</a>
       <a href="#jewellery">Jewellery</a>
       <a href="#shop" data-cat="Shoes">Shoes</a>
@@ -154,14 +155,14 @@ footer .legal{font-size:13px;color:#9A9A9A}
     <div class="hero-text">
       <p class="eyebrow rule">PECKHAM'S BRIDAL &amp; TEXTILES BOUTIQUE</p>
       <h1>From the fabric to the final sparkle.</h1>
-      <p>Lace, brocade and Ankara by the metre, plus the bridal pieces, jewellery and shoes to finish the look. Shop online or visit us in Peckham.</p>
+      <p>Swiss lace, aso oke and Ankara, plus the bridal pieces, jewellery and shoes to finish the look. Shop online or visit us in Peckham.</p>
       <div class="btns">
-        <a class="btn btn-dark" href="#shop" data-cat="Fabrics">SHOP FABRICS</a>
+        <a class="btn btn-dark" href="#shop" data-cat="Lace">SHOP SWISS LACE</a>
         <a class="btn btn-line" href="#asoebi">PLAN AN ASO-EBI ORDER</a>
       </div>
     </div>
     <div class="hero-img">
-      <img src="images/fabric-stack.jpg" alt="Stacks of folded lace and occasion fabrics in the boutique">
+      <img src="images/hero-lace-display.jpg" alt="Swiss lace, beaded lace and sequin fabrics on display at Saraholly">
     </div>
   </section>
 
@@ -188,7 +189,7 @@ footer .legal{font-size:13px;color:#9A9A9A}
       <h2>Shop the boutique</h2>
       <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
     </div>
-    <p class="note">Prices to be confirmed · message us on WhatsApp to order in the meantime</p>
+    <p class="note">Order online and we'll WhatsApp you to confirm stock, total and payment.</p>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -251,54 +252,27 @@ footer .legal{font-size:13px;color:#9A9A9A}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
 <script>
-const WA = '442033021516';
-const TBC = 'Price on request';
-const I = (f) => 'images/' + f;
-const products = [
-  { name: 'French lace', cat: 'Fabrics', img: 'french-lace.jpg', metre: true },
-  { name: 'Swiss lace', cat: 'Fabrics', img: 'swiss-lace.jpg', metre: true },
-  { name: 'Brocade & occasion fabric', cat: 'Fabrics', img: 'brocade.jpg', metre: true },
-  { name: 'Ankara prints', cat: 'Fabrics', img: 'ankara.jpg', metre: true },
-  { name: 'Gold leaf necklace set', cat: 'Jewellery', img: 'j-leaf-set.jpg' },
-  { name: 'Crystal fan chandelier earrings', cat: 'Jewellery', img: 'j-fan-earrings.jpg' },
-  { name: 'Turquoise fan statement earrings', cat: 'Jewellery', img: 'j-turquoise-fan.jpg' },
-  { name: 'Gold fringe statement earrings', cat: 'Jewellery', img: 'j-fringe.jpg' },
-  { name: 'Gold leaf drop earrings', cat: 'Jewellery', img: 'j-gold-drop.jpg' },
-  { name: 'Turquoise pearl drop earrings', cat: 'Jewellery', img: 'j-turquoise-pearl.jpg' },
-  { name: 'Woven statement bangle', cat: 'Jewellery', img: 'j-woven-bangle.jpg' },
-  { name: 'Pearl & opal cuff', cat: 'Jewellery', img: 'j-pearl-cuff.jpg' },
-  { name: 'Gold knot cuff', cat: 'Jewellery', img: 'j-knot-cuff.jpg' },
-  { name: 'Crystal bridal tiara', cat: 'Bridal', img: 'tiara.jpg' },
-  { name: 'Crystal hair comb', cat: 'Bridal', img: 'hair-comb.jpg' },
-  { name: 'Rose bridal bouquet', cat: 'Bridal', img: 'bouquet.jpg' },
-  { name: 'Celebration fan', cat: 'Bridal', img: 'fan.jpg' },
-  { name: 'Occasion heels', cat: 'Shoes' },
-  { name: 'Matching shoe & bag set', cat: 'Shoes' }
-];
-const featured = ['Crystal fan chandelier earrings', 'Turquoise fan statement earrings', 'Gold fringe statement earrings', 'Pearl & opal cuff'];
+const products = SH_PRODUCTS;
+const featured = ['fan-earrings', 'turquoise-fan', 'fringe', 'pearl-cuff'];
 const tiles = [
-  ['Lace & fabrics', 'french-lace.jpg', 'Fabrics'], ['Jewellery', 'j-fan-earrings.jpg', 'Jewellery'],
-  ['Ankara prints', 'ankara.jpg', 'Fabrics'], ['Bridal', 'bouquet.jpg', 'Bridal'],
-  ['Shoes', null, 'Shoes'], ['Bangles & cuffs', 'j-knot-cuff.jpg', 'Jewellery']
+  ['Swiss lace', 'lace-fuchsia.jpg', 'Lace'], ['Aso oke', 'asooke-purple.jpg', 'Aso oke'],
+  ['Jewellery', 'j-fan-earrings.jpg', 'Jewellery'], ['Bridal', 'bouquet.jpg', 'Bridal'],
+  ['Ankara prints', 'ankara.jpg', 'Ankara'], ['Shoes', null, 'Shoes']
 ];
-const cats = ['All', 'Fabrics', 'Bridal', 'Jewellery', 'Shoes'];
+const cats = ['All', 'Lace', 'Aso oke', 'Ankara', 'Jewellery', 'Bridal', 'Shoes'];
 let current = 'All';
-let bag = [];
-try { bag = JSON.parse(localStorage.getItem('sh-bag') || '[]'); } catch (e) { bag = []; }
+const esc = SH.esc;
+const pic = (img, alt) => img ? `<img src="images/${img}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph">Photo coming</div>`;
 
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const pic = (img, alt) => img ? `<img src="${I(img)}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph">Photo coming</div>`;
-
-function toast(msg) {
+function toast(html) {
   const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2000);
+  t.innerHTML = html; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
 }
-function saveBag() {
-  document.getElementById('bagCount').textContent = bag.length;
-  try { localStorage.setItem('sh-bag', JSON.stringify(bag)); } catch (e) {}
-}
+function updateCount() { document.getElementById('bagCount').textContent = SH.bagCount(); }
 function setCat(c) { current = c; renderChips(); renderGrid(); }
 
 function renderTiles() {
@@ -306,9 +280,9 @@ function renderTiles() {
     `<button class="tile" type="button" data-go="${c}">${pic(img, '')}<span class="lbl">${label}</span></button>`).join('');
 }
 function renderFeatured() {
-  document.getElementById('featured').innerHTML = featured.map((n) => {
-    const p = products.find((x) => x.name === n);
-    return `<figure>${pic(p.img, p.name)}<figcaption><span>${esc(p.name)}</span><span>${TBC}</span></figcaption></figure>`;
+  document.getElementById('featured').innerHTML = featured.map((id) => {
+    const p = SH.product(id);
+    return `<figure>${pic(p.img, p.name)}<figcaption><span>${esc(p.name)}</span><span>${SH.priceLabel(p)}</span></figcaption></figure>`;
   }).join('');
 }
 function renderChips() {
@@ -323,9 +297,9 @@ function renderGrid() {
       <div class="info">
         <span class="cat">${p.cat.toUpperCase()}</span>
         <h3>${esc(p.name)}</h3>
-        <span>${p.metre ? TBC + ' · per metre' : TBC}</span>
+        <span>${SH.priceLabel(p)}</span>
       </div>
-      <div class="buy"><button type="button" data-add="${esc(p.name)}">${p.metre ? 'ADD 1 METRE' : 'ADD TO BAG'}</button></div>
+      <div class="buy"><button type="button" data-add="${p.id}">${SH.unit(p).add}</button></div>
     </article>`).join('');
 }
 
@@ -337,27 +311,27 @@ document.addEventListener('click', (e) => {
   const chip = e.target.closest('[data-chip]');
   if (chip) { setCat(chip.dataset.chip); return; }
   const add = e.target.closest('[data-add]');
-  if (add) { bag.push(add.dataset.add); saveBag(); toast(add.dataset.add + ' added to your bag'); }
+  if (add) {
+    const p = SH.product(add.dataset.add);
+    SH.addToBag(p.id); updateCount();
+    toast(`${esc(p.name)} added · <a href="checkout.html" style="color:#fff">View bag</a>`);
+  }
 });
 
-document.getElementById('bagBtn').addEventListener('click', () => {
-  if (!bag.length) { toast('Your bag is empty'); return; }
-  const counts = bag.reduce((m, n) => (m[n] = (m[n] || 0) + 1, m), {});
-  const lines = Object.entries(counts).map(([n, q]) => `- ${n} x${q}`).join('\n');
-  const text = `Hi Saraholly, I'd like to order:\n${lines}`;
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-  bag = []; saveBag();
-});
+document.getElementById('bagBtn').addEventListener('click', () => { location.href = 'checkout.html'; });
 
 document.getElementById('enquiry').addEventListener('submit', (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
   const text = `Hi Saraholly, I'm ${f.get('name')}.\nTopic: ${f.get('topic')}\n${f.get('msg')}`;
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  window.open(`https://wa.me/${SH_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 });
 
 document.getElementById('yr').textContent = new Date().getFullYear();
-renderTiles(); renderFeatured(); renderChips(); renderGrid(); saveBag();
+window.addEventListener('pageshow', updateCount);
+// Keep every WhatsApp link on the number in js/config.js
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => { a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + SH_CONFIG.WHATSAPP_NUMBER); });
+renderTiles(); renderFeatured(); renderChips(); renderGrid(); updateCount();
 </script>
 </body>
 </html>
