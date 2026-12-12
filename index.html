@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Saraholly Bridal &amp; Textiles | Peckham, London</title>
+<meta name="description" content="Lace, brocade and Ankara fabrics, bridal pieces, jewellery and shoes from Saraholly Bridal & Textiles, 198 Rye Lane, Peckham.">
+<link rel="icon" href="images/sh-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--muted:#3D3D3D;--soft:#5C5C5C;--line:#E4E4E4;--red:#B3241A;--red-dark:#8A1B13;--warm:#F7F5F2;--black:#0B0B0B;--wa:#25A35E;--serif:'Cinzel',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Outfit',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--red)}a:hover{color:var(--red-dark)}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif);font-weight:500}
+.eyebrow{font-size:13px;letter-spacing:.28em;color:var(--red);font-weight:600;margin:0}
+.btn{min-height:50px;padding:0 26px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;letter-spacing:.14em;text-decoration:none;cursor:pointer;border:1px solid var(--ink)}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#000;color:#fff}
+.btn-line{background:#fff;color:var(--ink)}.btn-line:hover{background:var(--warm);color:var(--ink)}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark);color:#fff}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:var(--black);font-weight:600;letter-spacing:.04em;min-height:44px;padding:0 16px}
+.btn-wa:hover{color:var(--black);filter:brightness(1.05)}
+
+.topbar{background:var(--red);color:#fff;font-size:13px;letter-spacing:.12em;text-align:center;padding:9px 16px}
+.draft{background:#FFF7E0;color:#5A4500;font-size:13px;text-align:center;padding:6px 16px}
+
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:14px 24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand img{width:46px;height:46px;object-fit:contain}
+.brand b{display:block;font-family:var(--serif);font-size:24px;letter-spacing:.14em;font-weight:600}
+.brand small{display:block;font-size:11px;letter-spacing:.32em;color:var(--red);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:20px;font-size:15px}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--red)}
+.head-actions{display:flex;gap:10px;align-items:center}
+.bag-btn{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px}
+@media (max-width:760px){.head{padding:10px 16px;gap:8px}nav{order:3;width:100%;flex-wrap:nowrap;gap:18px;overflow-x:auto;white-space:nowrap;padding:4px 0 2px;font-size:14px}.brand{gap:8px}.brand img{width:36px;height:36px}.brand b{font-size:17px}.brand small{font-size:9px;letter-spacing:.22em}.btn-wa span{display:none}.btn-wa,.bag-btn{min-height:40px;padding:0 12px}.eyebrow{letter-spacing:.16em;font-size:12px}.hero{padding-top:28px;gap:32px}.topbar{font-size:11px;letter-spacing:.06em}}
+
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:48px 24px 56px}
+.hero-text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.rule{display:flex;align-items:center;gap:14px}.rule:before{content:"";width:40px;height:2px;background:var(--red)}
+.hero h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(38px,5.4vw,66px);line-height:1.1}
+.hero p{margin:0;font-size:18px;line-height:1.6;color:var(--muted);max-width:520px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero-img{flex:1 1 440px;min-width:0;position:relative;padding:0 0 16px 16px}
+.hero-img:before{content:"";position:absolute;left:0;bottom:0;width:70%;height:70%;background:var(--red)}
+.hero-img img{position:relative;width:100%;aspect-ratio:5/4;object-fit:cover}
+
+section h2{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.4vw,38px);line-height:1.15}
+.cats{padding:40px 24px 32px;display:flex;flex-direction:column;gap:20px}
+.tile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.tile{padding:0;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:left;display:flex;flex-direction:column}
+.tile img,.tile .ph{width:100%;aspect-ratio:1/1;object-fit:cover}
+.tile span.lbl{padding:12px 14px;font-size:15px;font-weight:500;letter-spacing:.04em}
+.ph{display:flex;align-items:center;justify-content:center;background:#F3F3F3;color:var(--soft);font-size:13px}
+
+.jewel{background:var(--warm)}
+.jewel .wrap{padding-top:64px;padding-bottom:64px;display:flex;flex-direction:column;gap:28px}
+.row-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.feat-grid figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.feat-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--line)}
+.feat-grid figcaption{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.feat-grid figcaption span:last-child{color:var(--muted)}
+
+.shop{padding:64px 24px 72px;display:flex;flex-direction:column;gap:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;cursor:pointer;font-size:14px;border:1px solid var(--ink);background:#fff;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.note{margin:0;font-size:13px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card h3{font-size:15px}}
+.card{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);background:#fff}
+.card img,.card .ph{width:100%;aspect-ratio:1/1;object-fit:cover}
+.card .info{padding:0 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .cat{font-size:12px;letter-spacing:.16em;color:var(--red);font-weight:600}
+.card h3{margin:0;font-size:17px;font-weight:500;line-height:1.35}
+.card .buy{padding:0 14px 14px}
+.card .buy button{width:100%;min-height:46px;border:none;background:var(--ink);color:#fff;cursor:pointer;font-size:13px;letter-spacing:.14em}
+.card .buy button:hover{background:#000}
+
+.aso{background:var(--warm)}
+.aso .wrap{padding-top:72px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.aso-text{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.aso-text p{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
+.steps{flex:1 1 440px;min-width:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.steps li{background:#fff;padding:20px;display:flex;flex-direction:column;gap:6px}
+.steps .n{font-family:var(--serif);font-size:28px;color:var(--red)}
+.steps span:last-child{font-size:15px;line-height:1.5;color:var(--muted)}
+
+.visit{padding:72px 24px;display:flex;flex-wrap:wrap;gap:48px}
+.visit-text{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.visit-text p{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
+dl{margin:0;display:grid;grid-template-columns:100px 1fr;gap:10px 16px;font-size:16px}
+dt{color:var(--soft)}dd{margin:0}
+form{flex:1 1 420px;min-width:0;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:14px}
+form h3{margin:0;font-family:var(--serif);font-weight:500;font-size:24px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px}
+input,select,textarea{min-height:46px;padding:10px 14px;border:1px solid #C9C9C9;background:#fff}
+textarea{resize:vertical}
+
+footer{background:var(--black);color:#C9C9C9;border-top:3px solid var(--red)}
+footer .wrap{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer .links{display:flex;flex-wrap:wrap;gap:22px;font-size:14px}
+footer a{color:#C9C9C9}footer a:hover{color:#fff}
+footer .brand b{color:#fff;font-size:22px}footer .brand small{color:#C8A15A}
+footer .legal{font-size:13px;color:#9A9A9A}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--black);color:#fff;border:1px solid #C8A15A;padding:14px 22px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="topbar">PECKHAM, SOUTH LONDON · OPEN MON–SAT 11AM–7PM · UK DELIVERY</div>
+<div class="draft">Preview site · prices to be confirmed · online checkout coming soon</div>
+
+<header>
+  <div class="head wrap">
+    <a class="brand" href="#top">
+      <img src="images/sh-logo.png" alt="Saraholly SH monogram">
+      <span><b>SARAHOLLY</b><small>BRIDAL &amp; TEXTILES</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#shop" data-cat="Fabrics">Fabrics</a>
+      <a href="#shop" data-cat="Bridal">Bridal</a>
+      <a href="#jewellery">Jewellery</a>
+      <a href="#shop" data-cat="Shoes">Shoes</a>
+      <a href="#asoebi">Aso-ebi</a>
+      <a href="#visit">Visit us</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-wa" href="https://wa.me/442033021516" target="_blank" rel="noopener">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <button class="bag-btn" type="button" id="bagBtn" aria-label="Shopping bag">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        Bag&nbsp;(<span id="bagCount">0</span>)
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="top" class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow rule">PECKHAM'S BRIDAL &amp; TEXTILES BOUTIQUE</p>
+      <h1>From the fabric to the final sparkle.</h1>
+      <p>Lace, brocade and Ankara by the metre, plus the bridal pieces, jewellery and shoes to finish the look. Shop online or visit us in Peckham.</p>
+      <div class="btns">
+        <a class="btn btn-dark" href="#shop" data-cat="Fabrics">SHOP FABRICS</a>
+        <a class="btn btn-line" href="#asoebi">PLAN AN ASO-EBI ORDER</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="images/fabric-stack.jpg" alt="Stacks of folded lace and occasion fabrics in the boutique">
+    </div>
+  </section>
+
+  <section class="cats wrap" aria-label="Shop by category">
+    <h2>Shop by category</h2>
+    <div class="tile-grid" id="tiles"></div>
+  </section>
+
+  <section id="jewellery" class="jewel">
+    <div class="wrap">
+      <div class="row-head">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <p class="eyebrow">JUST IN</p>
+          <h2>The jewellery edit</h2>
+        </div>
+        <a class="btn btn-line" href="#shop" data-cat="Jewellery">SEE ALL JEWELLERY</a>
+      </div>
+      <div class="feat-grid" id="featured"></div>
+    </div>
+  </section>
+
+  <section id="shop" class="shop wrap">
+    <div class="row-head">
+      <h2>Shop the boutique</h2>
+      <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+    </div>
+    <p class="note">Prices to be confirmed · message us on WhatsApp to order in the meantime</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="asoebi" class="aso">
+    <div class="wrap">
+      <div class="aso-text">
+        <p class="eyebrow">ASO-EBI &amp; GROUP ORDERS</p>
+        <h2>Dressing the whole family? We'll handle it.</h2>
+        <p>Choose one fabric for your wedding party and tell us how many guests. We cut, pack and label each person's share, and can match jewellery and shoes for the celebrants.</p>
+        <a class="btn btn-red" href="https://wa.me/442033021516?text=Hi%20Saraholly%2C%20I%27d%20like%20to%20start%20an%20aso-ebi%20group%20order." target="_blank" rel="noopener">START A GROUP ORDER</a>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><strong>Pick your fabric</strong><span>Online, or feel it in the shop.</span></li>
+        <li><span class="n">02</span><strong>Tell us the numbers</strong><span>Guests and metres each; we confirm the total.</span></li>
+        <li><span class="n">03</span><strong>We cut &amp; pack</strong><span>Every share labelled by name.</span></li>
+        <li><span class="n">04</span><strong>Add the finishing touches</strong><span>Jewellery and shoes to complete the look.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="visit" class="visit wrap">
+    <div class="visit-text">
+      <p class="eyebrow">VISIT THE BOUTIQUE</p>
+      <h2>Come and see it in person</h2>
+      <p>See the full range of fabrics and our jewellery cabinet, try on shoes, and get advice on how many metres you'll need.</p>
+      <dl>
+        <dt>Address</dt><dd>198 Rye Lane, Peckham, London SE15 4NF</dd>
+        <dt>Opening</dt><dd>Monday to Saturday, 11am – 7pm<br>Sunday closed</dd>
+        <dt>Phone</dt><dd><a href="tel:+442033021516">020 3302 1516</a></dd>
+      </dl>
+      <div class="btns" style="align-items:center">
+        <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Saraholly+198+Rye+Lane+London+SE15+4NF" target="_blank" rel="noopener">GET DIRECTIONS</a>
+        <span style="font-size:15px;color:var(--muted)">Rated 4.8 on Google</span>
+      </div>
+    </div>
+    <form id="enquiry">
+      <h3>Ask us anything</h3>
+      <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+      <label>What's it about?
+        <select name="topic"><option>Fabric enquiry</option><option>Jewellery</option><option>Aso-ebi group order</option><option>Shoes</option><option>Something else</option></select>
+      </label>
+      <label>Message<textarea name="msg" rows="4" required></textarea></label>
+      <button class="btn btn-wa" type="submit" style="min-height:50px;justify-content:center">SEND ON WHATSAPP</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="images/sh-logo.png" alt="" style="width:40px;height:40px">
+      <span><b>SARAHOLLY</b><small>BRIDAL &amp; TEXTILES · 198 RYE LANE, SE15</small></span>
+    </a>
+    <div class="links">
+      <a href="#shop">Shop</a><a href="#jewellery">Jewellery</a><a href="#asoebi">Aso-ebi orders</a><a href="#visit">Visit &amp; contact</a>
+    </div>
+    <span class="legal">© <span id="yr">2026</span> Saraholly Bridal &amp; Textiles</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const WA = '442033021516';
+const TBC = 'Price on request';
+const I = (f) => 'images/' + f;
+const products = [
+  { name: 'French lace', cat: 'Fabrics', img: 'french-lace.jpg', metre: true },
+  { name: 'Swiss lace', cat: 'Fabrics', img: 'swiss-lace.jpg', metre: true },
+  { name: 'Brocade & occasion fabric', cat: 'Fabrics', img: 'brocade.jpg', metre: true },
+  { name: 'Ankara prints', cat: 'Fabrics', img: 'ankara.jpg', metre: true },
+  { name: 'Gold leaf necklace set', cat: 'Jewellery', img: 'j-leaf-set.jpg' },
+  { name: 'Crystal fan chandelier earrings', cat: 'Jewellery', img: 'j-fan-earrings.jpg' },
+  { name: 'Turquoise fan statement earrings', cat: 'Jewellery', img: 'j-turquoise-fan.jpg' },
+  { name: 'Gold fringe statement earrings', cat: 'Jewellery', img: 'j-fringe.jpg' },
+  { name: 'Gold leaf drop earrings', cat: 'Jewellery', img: 'j-gold-drop.jpg' },
+  { name: 'Turquoise pearl drop earrings', cat: 'Jewellery', img: 'j-turquoise-pearl.jpg' },
+  { name: 'Woven statement bangle', cat: 'Jewellery', img: 'j-woven-bangle.jpg' },
+  { name: 'Pearl & opal cuff', cat: 'Jewellery', img: 'j-pearl-cuff.jpg' },
+  { name: 'Gold knot cuff', cat: 'Jewellery', img: 'j-knot-cuff.jpg' },
+  { name: 'Crystal bridal tiara', cat: 'Bridal', img: 'tiara.jpg' },
+  { name: 'Crystal hair comb', cat: 'Bridal', img: 'hair-comb.jpg' },
+  { name: 'Rose bridal bouquet', cat: 'Bridal', img: 'bouquet.jpg' },
+  { name: 'Celebration fan', cat: 'Bridal', img: 'fan.jpg' },
+  { name: 'Occasion heels', cat: 'Shoes' },
+  { name: 'Matching shoe & bag set', cat: 'Shoes' }
+];
+const featured = ['Crystal fan chandelier earrings', 'Turquoise fan statement earrings', 'Gold fringe statement earrings', 'Pearl & opal cuff'];
+const tiles = [
+  ['Lace & fabrics', 'french-lace.jpg', 'Fabrics'], ['Jewellery', 'j-fan-earrings.jpg', 'Jewellery'],
+  ['Ankara prints', 'ankara.jpg', 'Fabrics'], ['Bridal', 'bouquet.jpg', 'Bridal'],
+  ['Shoes', null, 'Shoes'], ['Bangles & cuffs', 'j-knot-cuff.jpg', 'Jewellery']
+];
+const cats = ['All', 'Fabrics', 'Bridal', 'Jewellery', 'Shoes'];
+let current = 'All';
+let bag = [];
+try { bag = JSON.parse(localStorage.getItem('sh-bag') || '[]'); } catch (e) { bag = []; }
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pic = (img, alt) => img ? `<img src="${I(img)}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph">Photo coming</div>`;
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2000);
+}
+function saveBag() {
+  document.getElementById('bagCount').textContent = bag.length;
+  try { localStorage.setItem('sh-bag', JSON.stringify(bag)); } catch (e) {}
+}
+function setCat(c) { current = c; renderChips(); renderGrid(); }
+
+function renderTiles() {
+  document.getElementById('tiles').innerHTML = tiles.map(([label, img, c]) =>
+    `<button class="tile" type="button" data-go="${c}">${pic(img, '')}<span class="lbl">${label}</span></button>`).join('');
+}
+function renderFeatured() {
+  document.getElementById('featured').innerHTML = featured.map((n) => {
+    const p = products.find((x) => x.name === n);
+    return `<figure>${pic(p.img, p.name)}<figcaption><span>${esc(p.name)}</span><span>${TBC}</span></figcaption></figure>`;
+  }).join('');
+}
+function renderChips() {
+  document.getElementById('chips').innerHTML = cats.map((c) =>
+    `<button class="chip" type="button" data-chip="${c}" aria-pressed="${c === current}">${c}</button>`).join('');
+}
+function renderGrid() {
+  const list = products.filter((p) => current === 'All' || p.cat === current);
+  document.getElementById('grid').innerHTML = list.map((p) => `
+    <article class="card">
+      ${pic(p.img, p.name)}
+      <div class="info">
+        <span class="cat">${p.cat.toUpperCase()}</span>
+        <h3>${esc(p.name)}</h3>
+        <span>${p.metre ? TBC + ' · per metre' : TBC}</span>
+      </div>
+      <div class="buy"><button type="button" data-add="${esc(p.name)}">${p.metre ? 'ADD 1 METRE' : 'ADD TO BAG'}</button></div>
+    </article>`).join('');
+}
+
+document.addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]');
+  if (go) { setCat(go.dataset.go); document.getElementById('shop').scrollIntoView({ behavior: 'smooth' }); return; }
+  const link = e.target.closest('a[data-cat]');
+  if (link) { setCat(link.dataset.cat); }
+  const chip = e.target.closest('[data-chip]');
+  if (chip) { setCat(chip.dataset.chip); return; }
+  const add = e.target.closest('[data-add]');
+  if (add) { bag.push(add.dataset.add); saveBag(); toast(add.dataset.add + ' added to your bag'); }
+});
+
+document.getElementById('bagBtn').addEventListener('click', () => {
+  if (!bag.length) { toast('Your bag is empty'); return; }
+  const counts = bag.reduce((m, n) => (m[n] = (m[n] || 0) + 1, m), {});
+  const lines = Object.entries(counts).map(([n, q]) => `- ${n} x${q}`).join('\n');
+  const text = `Hi Saraholly, I'd like to order:\n${lines}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  bag = []; saveBag();
+});
+
+document.getElementById('enquiry').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const text = `Hi Saraholly, I'm ${f.get('name')}.\nTopic: ${f.get('topic')}\n${f.get('msg')}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+});
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+renderTiles(); renderFeatured(); renderChips(); renderGrid(); saveBag();
+</script>
+</body>
+</html>
