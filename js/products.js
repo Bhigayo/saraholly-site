@@ -28,8 +28,26 @@ window.SH_PRODUCTS = [
   { id: 'hair-comb', name: 'Crystal hair comb', cat: 'Bridal', img: 'hair-comb.jpg', price: null },
   { id: 'bouquet', name: 'Rose bridal bouquet', cat: 'Bridal', img: 'bouquet.jpg', price: null },
   { id: 'fan', name: 'Celebration fan', cat: 'Bridal', img: 'fan.jpg', price: null },
-  { id: 'heels', name: 'Occasion heels', cat: 'Shoes', img: null, price: null },
-  { id: 'shoe-bag-set', name: 'Matching shoe & bag set', cat: 'Shoes', img: null, price: null }
+  { id: 'coral-set', name: 'Coral bead necklace & earring set', cat: 'Jewellery', img: 'j-coral-set.jpg', price: null },
+  { id: 'hat-black-pillbox', name: 'Black pillbox fascinator with crystal net', cat: 'Hats', img: 'hat-black-pillbox.jpg', price: null },
+  { id: 'hat-gold', name: 'Gold netted pillbox with feathers', cat: 'Hats', img: 'hat-gold.jpg', price: null },
+  { id: 'hat-ivory-pearl', name: 'Ivory pearl-trim brim hat', cat: 'Hats', img: 'hat-ivory-pearl.jpg', price: null },
+  { id: 'hat-red-veil', name: 'Red brim hat with spot veil', cat: 'Hats', img: 'hat-red-veil.jpg', price: null },
+  { id: 'hat-yellow', name: 'Yellow bow fascinator', cat: 'Hats', img: 'hat-yellow.jpg', price: null },
+  { id: 'hat-pink', name: 'Pink flower fascinator', cat: 'Hats', img: 'hat-pink.jpg', price: null },
+  { id: 'hat-red', name: 'Red sinamay fascinator', cat: 'Hats', img: 'hat-red.jpg', price: null },
+  { id: 'hat-fuchsia', name: 'Fuchsia sinamay fascinator', cat: 'Hats', img: 'hat-fuchsia.jpg', price: null },
+  { id: 'hat-dusty-pink', name: 'Dusty pink fascinator', cat: 'Hats', img: 'hat-dusty-pink.jpg', price: null },
+  { id: 'hat-purple', name: 'Purple feather fascinator', cat: 'Hats', img: 'hat-purple.jpg', price: null },
+  { id: 'hat-powder-blue', name: 'Powder blue bow fascinator', cat: 'Hats', img: 'hat-powder-blue.jpg', price: null },
+  { id: 'hat-green', name: 'Emerald green fascinator', cat: 'Hats', img: 'hat-green.jpg', price: null },
+  { id: 'hat-navy', name: 'Navy feather pillbox', cat: 'Hats', img: 'hat-navy.jpg', price: null },
+  { id: 'hat-black-veil', name: 'Black veil fascinator', cat: 'Hats', img: 'hat-black-veil.jpg', price: null },
+  { id: 'hat-black', name: 'Black sinamay fascinator', cat: 'Hats', img: 'hat-black.jpg', price: null },
+  { id: 'shoe-red-crystal', name: 'Red crystal peep-toe heels', cat: 'Shoes & bags', img: 'shoe-red-crystal.jpg', price: null },
+  { id: 'bag-pearl-clutch', name: 'White pearl clutch', cat: 'Shoes & bags', img: 'bag-pearl-clutch.jpg', price: null },
+  { id: 'bag-pearl-ivory', name: 'Ivory pearl bucket bag', cat: 'Shoes & bags', img: 'bag-pearl-bucket-ivory.jpg', price: null },
+  { id: 'bag-pearl-black', name: 'Black pearl bucket bag', cat: 'Shoes & bags', img: 'bag-pearl-bucket-black.jpg', price: null }
 ];
 
 // How each unit reads on the site. Add 'yard' or 'piece' here if she sells that way.

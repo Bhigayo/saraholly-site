@@ -133,7 +133,8 @@ footer .legal{font-size:13px;color:#9A9A9A}
       <a href="#shop" data-cat="Aso oke">Aso oke</a>
       <a href="#shop" data-cat="Bridal">Bridal</a>
       <a href="#jewellery">Jewellery</a>
-      <a href="#shop" data-cat="Shoes">Shoes</a>
+      <a href="#shop" data-cat="Hats">Hats</a>
+      <a href="#shop" data-cat="Shoes &amp; bags">Shoes &amp; bags</a>
       <a href="#asoebi">Aso-ebi</a>
       <a href="#visit">Visit us</a>
     </nav>
@@ -153,9 +154,9 @@ footer .legal{font-size:13px;color:#9A9A9A}
 <main>
   <section id="top" class="hero wrap">
     <div class="hero-text">
-      
+      <p class="eyebrow rule">PECKHAM'S BRIDAL &amp; TEXTILES BOUTIQUE</p>
       <h1>From the fabric to the final sparkle.</h1>
-      <p>Swiss lace, aso oke and Ankara, plus the bridal pieces, jewellery and shoes to finish the look. Shop online or visit us in Peckham.</p>
+      <p>Swiss lace, aso oke and Ankara, plus the hats, jewellery, shoes and bags to finish the look. Shop online or visit us in Peckham.</p>
       <div class="btns">
         <a class="btn btn-dark" href="#shop" data-cat="Lace">SHOP SWISS LACE</a>
         <a class="btn btn-line" href="#asoebi">PLAN AN ASO-EBI ORDER</a>
@@ -229,7 +230,7 @@ footer .legal{font-size:13px;color:#9A9A9A}
       <h3>Ask us anything</h3>
       <label>Your name<input type="text" name="name" autocomplete="name" required></label>
       <label>What's it about?
-        <select name="topic"><option>Fabric enquiry</option><option>Jewellery</option><option>Aso-ebi group order</option><option>Shoes</option><option>Something else</option></select>
+        <select name="topic"><option>Fabric enquiry</option><option>Jewellery</option><option>Aso-ebi group order</option><option>Hats &amp; fascinators</option><option>Shoes &amp; bags</option><option>Something else</option></select>
       </label>
       <label>Message<textarea name="msg" rows="4" required></textarea></label>
       <button class="btn btn-wa" type="submit" style="min-height:50px;justify-content:center">SEND ON WHATSAPP</button>
@@ -259,10 +260,10 @@ const products = SH_PRODUCTS;
 const featured = ['fan-earrings', 'turquoise-fan', 'fringe', 'pearl-cuff'];
 const tiles = [
   ['Swiss lace', 'lace-fuchsia.jpg', 'Lace'], ['Aso oke', 'asooke-purple.jpg', 'Aso oke'],
-  ['Jewellery', 'j-fan-earrings.jpg', 'Jewellery'], ['Bridal', 'bouquet.jpg', 'Bridal'],
-  ['Ankara prints', 'ankara.jpg', 'Ankara'], ['Shoes', null, 'Shoes']
+  ['Hats & fascinators', 'hat-red-veil.jpg', 'Hats'], ['Jewellery', 'j-fan-earrings.jpg', 'Jewellery'],
+  ['Bridal', 'bouquet.jpg', 'Bridal'], ['Shoes & bags', 'bag-pearl-clutch.jpg', 'Shoes & bags']
 ];
-const cats = ['All', 'Lace', 'Aso oke', 'Ankara', 'Jewellery', 'Bridal', 'Shoes'];
+const cats = ['All', 'Lace', 'Aso oke', 'Ankara', 'Hats', 'Jewellery', 'Bridal', 'Shoes & bags'];
 let current = 'All';
 const esc = SH.esc;
 const pic = (img, alt) => img ? `<img src="images/${img}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph">Photo coming</div>`;
