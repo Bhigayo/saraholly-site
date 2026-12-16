@@ -95,6 +95,16 @@ section h2{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(28p
 .steps .n{font-family:var(--serif);font-size:28px;color:var(--red)}
 .steps span:last-child{font-size:15px;line-height:1.5;color:var(--muted)}
 
+.tailor{border-top:1px solid var(--line)}
+.tailor .wrap{padding-top:72px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.tailor-text{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.tailor-text p:not(.eyebrow){margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
+.tailor-cards{flex:1 1 440px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tcard{border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:6px}
+.tcard:last-child{grid-column:1/-1}
+.tcard .n{font-family:var(--serif);font-size:28px;color:var(--red)}
+.tcard span:last-child{font-size:15px;line-height:1.5;color:var(--muted)}
+
 .visit{padding:72px 24px;display:flex;flex-wrap:wrap;gap:48px}
 .visit-text{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .visit-text p{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
@@ -123,7 +133,7 @@ dialog.pd{border:none;padding:0;width:min(920px,calc(100% - 24px));max-height:ca
 dialog.pd::backdrop{background:rgba(11,11,11,.55)}
 .pd-in{display:flex;flex-wrap:wrap}
 .pd-img{flex:1 1 360px;min-width:0;background:#F3F3F3}
-.pd-img img,.pd-img .ph{width:100%;aspect-ratio:1/1;object-fit:cover}
+.pd-img > img,.pd-img .ph{width:100%;aspect-ratio:1/1;object-fit:contain;background:#F3F3F3}
 .pd-txt{flex:1 1 320px;min-width:0;padding:28px;display:flex;flex-direction:column;gap:14px}
 .pd-txt h2{margin:0;font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.2}
 .pd-txt p{margin:0;font-size:16px;line-height:1.65;color:var(--muted)}
@@ -149,9 +159,11 @@ dialog.pd::backdrop{background:rgba(11,11,11,.55)}
       <a href="#shop" data-cat="Aso oke">Aso oke</a>
       <a href="#shop" data-cat="Bridal">Bridal</a>
       <a href="#jewellery">Jewellery</a>
+      <a href="#shop" data-cat="Occasion wear">Occasion wear</a>
       <a href="#shop" data-cat="Hats">Hats</a>
       <a href="#shop" data-cat="Shoes &amp; bags">Shoes &amp; bags</a>
       <a href="#asoebi">Aso-ebi</a>
+      <a href="#tailoring">Tailoring</a>
       <a href="#visit">Visit us</a>
     </nav>
     <div class="head-actions">
@@ -172,7 +184,7 @@ dialog.pd::backdrop{background:rgba(11,11,11,.55)}
     <div class="hero-text">
       <p class="eyebrow rule">PECKHAM'S BRIDAL &amp; TEXTILES BOUTIQUE</p>
       <h1>From the fabric to the final sparkle.</h1>
-      <p>Swiss lace, aso oke and Ankara, plus the hats, jewellery, shoes and bags to finish the look. Shop online or visit us in Peckham.</p>
+      <p>Swiss lace, aso oke and Ankara, plus the hats, jewellery, shoes and bags to finish the look. Our fashion designer can tailor your dress or wedding gown too. Shop online or visit us in Peckham.</p>
       <div class="btns">
         <a class="btn btn-dark" href="#shop" data-cat="Lace">SHOP SWISS LACE</a>
         <a class="btn btn-line" href="#asoebi">PLAN AN ASO-EBI ORDER</a>
@@ -227,6 +239,25 @@ dialog.pd::backdrop{background:rgba(11,11,11,.55)}
     </div>
   </section>
 
+  <section id="tailoring" class="tailor">
+    <div class="wrap">
+      <div class="tailor-text">
+        <p class="eyebrow">TAILORING &amp; BRIDAL DESIGN</p>
+        <h2>Your fabric, made to fit you.</h2>
+        <p>Our fashion designer can tailor your dress from any fabric in the boutique, or design and make your wedding dress from scratch.</p>
+        <div class="btns">
+          <a class="btn btn-red" href="https://wa.me/442033021516?text=Hi%20Saraholly%2C%20I%27d%20like%20to%20talk%20about%20having%20a%20dress%20made." target="_blank" rel="noopener">BOOK A CONSULTATION</a>
+          <a class="btn btn-line" href="#shop" data-cat="Lace">CHOOSE YOUR FABRIC</a>
+        </div>
+      </div>
+      <div class="tailor-cards">
+        <div class="tcard"><span class="n">01</span><strong>Occasion dresses</strong><span>Lace, aso oke or Ankara, tailored for weddings, parties and family aso-ebi.</span></div>
+        <div class="tcard"><span class="n">02</span><strong>Wedding dresses</strong><span>A bridal gown designed and made for you, for your white wedding or traditional day.</span></div>
+        <div class="tcard"><span class="n">03</span><strong>How it works</strong><span>Tell us your style, get measured in the shop at 198 Rye Lane, and we make it to fit.</span></div>
+      </div>
+    </div>
+  </section>
+
   <section id="visit" class="visit wrap">
     <div class="visit-text">
       <p class="eyebrow">VISIT THE BOUTIQUE</p>
@@ -246,7 +277,7 @@ dialog.pd::backdrop{background:rgba(11,11,11,.55)}
       <h3>Ask us anything</h3>
       <label>Your name<input type="text" name="name" autocomplete="name" required></label>
       <label>What's it about?
-        <select name="topic"><option>Fabric enquiry</option><option>Jewellery</option><option>Aso-ebi group order</option><option>Hats &amp; fascinators</option><option>Shoes &amp; bags</option><option>Something else</option></select>
+        <select name="topic"><option>Fabric enquiry</option><option>Jewellery</option><option>Aso-ebi group order</option><option>Tailoring or wedding dress</option><option>Occasion wear</option><option>Hats &amp; fascinators</option><option>Shoes &amp; bags</option><option>Something else</option></select>
       </label>
       <label>Message<textarea name="msg" rows="4" required></textarea></label>
       <button class="btn btn-wa" type="submit" style="min-height:50px;justify-content:center">SEND ON WHATSAPP</button>
@@ -261,7 +292,7 @@ dialog.pd::backdrop{background:rgba(11,11,11,.55)}
       <span><b>SARAHOLLY</b><small>BRIDAL &amp; TEXTILES · 198 RYE LANE, SE15</small></span>
     </a>
     <div class="links">
-      <a href="#shop">Shop</a><a href="#jewellery">Jewellery</a><a href="#asoebi">Aso-ebi orders</a><a href="#visit">Visit &amp; contact</a>
+      <a href="#shop">Shop</a><a href="#jewellery">Jewellery</a><a href="#asoebi">Aso-ebi orders</a><a href="#tailoring">Tailoring</a><a href="#visit">Visit &amp; contact</a>
     </div>
     <span class="legal">© <span id="yr">2026</span> Saraholly Bridal &amp; Textiles</span>
   </div>
@@ -282,13 +313,13 @@ const products = SH_PRODUCTS;
 const featured = ['fan-earrings', 'turquoise-fan', 'fringe', 'pearl-cuff'];
 const tiles = [
   ['Swiss lace', 'lace-fuchsia.jpg', 'Lace'], ['Aso oke', 'asooke-purple.jpg', 'Aso oke'],
-  ['Hats & fascinators', 'hat-red-veil.jpg', 'Hats'], ['Jewellery', 'j-fan-earrings.jpg', 'Jewellery'],
-  ['Bridal', 'bouquet.jpg', 'Bridal'], ['Shoes & bags', 'bag-pearl-clutch.jpg', 'Shoes & bags']
+  ['Occasion wear', 'ow-gold-beaded-gown.jpg', 'Occasion wear'], ['Hats & fascinators', 'hat-red-veil.jpg', 'Hats'],
+  ['Jewellery', 'j-fan-earrings.jpg', 'Jewellery'], ['Shoes & bags', 'set-green-shoes-bag.jpg', 'Shoes & bags']
 ];
-const cats = ['All', 'Lace', 'Aso oke', 'Ankara', 'Hats', 'Jewellery', 'Bridal', 'Shoes & bags'];
+const cats = ['All', 'Lace', 'Aso oke', 'Ankara', 'Occasion wear', 'Hats', 'Jewellery', 'Bridal', 'Shoes & bags'];
 let current = 'All';
 const esc = SH.esc;
-const pic = (img, alt) => img ? `<img src="images/${img}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph">Photo coming</div>`;
+const pic = (img, alt) => img ? `<img src="images/${img}" alt="${esc(alt)}" loading="lazy"${/^ow-/.test(img) ? ' style="object-position:top"' : ''}>` : `<div class="ph">Photo coming</div>`;
 
 function toast(html) {
   const t = document.getElementById('toast');
@@ -345,12 +376,13 @@ document.getElementById('bagBtn').addEventListener('click', () => { location.hre
 
 // Product view
 const pd = document.getElementById('pd');
-let pdQty = 1, pdId = null;
+let pdQty = 1, pdId = null, pdImg = null;
 function renderPd() {
   const p = SH.product(pdId), u = SH.unit(p);
   const desc = (window.SH_DESCRIPTIONS || {})[p.id] || '';
   document.getElementById('pdBody').innerHTML = `
-    <div class="pd-img">${p.img ? `<img src="images/${p.img}" alt="${esc(p.name)}">` : '<div class="ph">Photo coming</div>'}</div>
+    <div class="pd-img">${p.img ? `<img src="images/${pdImg || p.img}" alt="${esc(p.name)}">` : '<div class="ph">Photo coming</div>'}
+      ${p.more ? `<div style="display:flex;gap:8px;padding:8px">${[p.img, ...p.more].map((f, i) => `<button type="button" data-pdimg="${f}" aria-label="Photo ${i + 1}" style="padding:0;border:2px solid ${(pdImg || p.img) === f ? 'var(--ink)' : 'transparent'};background:none;cursor:pointer;width:64px;height:64px"><img src="images/${f}" alt="" style="width:100%;height:100%;object-fit:cover"></button>`).join('')}</div>` : ''}</div>
     <div class="pd-txt">
       <span class="eyebrow" style="font-size:12px">${p.cat.toUpperCase()}</span>
       <h2 id="pdTitle">${esc(p.name)}</h2>
@@ -365,10 +397,12 @@ function renderPd() {
       <p style="font-size:14px">Questions about this piece? <a href="https://wa.me/${SH_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi Saraholly, I have a question about the ' + p.name + '.')}" target="_blank" rel="noopener">Ask us on WhatsApp</a></p>
     </div>`;
 }
-function openPd(id) { pdId = id; pdQty = 1; renderPd(); if (pd.showModal) pd.showModal(); else pd.setAttribute('open', ''); }
+function openPd(id) { pdId = id; pdQty = 1; pdImg = null; renderPd(); if (pd.showModal) pd.showModal(); else pd.setAttribute('open', ''); }
 document.getElementById('pdClose').addEventListener('click', () => pd.close());
 pd.addEventListener('click', (e) => {
   if (e.target === pd) { pd.close(); return; }
+  const im = e.target.closest('[data-pdimg]');
+  if (im) { pdImg = im.dataset.pdimg; renderPd(); return; }
   const q = e.target.closest('[data-pdq]');
   if (q) { pdQty = Math.max(1, pdQty + Number(q.dataset.pdq)); renderPd(); return; }
   if (e.target.closest('[data-pdadd]')) {
@@ -390,6 +424,7 @@ window.addEventListener('pageshow', updateCount);
 // Keep every WhatsApp link on the number in js/config.js
 document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => { a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + SH_CONFIG.WHATSAPP_NUMBER); });
 renderTiles(); renderFeatured(); renderChips(); renderGrid(); updateCount();
+SH.loadPrices().then((ok) => { if (ok) { renderFeatured(); renderGrid(); } });
 </script>
 </body>
 </html>
